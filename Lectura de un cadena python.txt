@@ -1,0 +1,34 @@
+factura_pattern = re.compile(
+    r"RE\s+\d+\s+PMP\d+\s+\d{1,3}(?:\.\d{3})*\s+\d+\s+\d{1,3}(?:\.\d{3})*\s+\d+\s+\d{1,3}(?:\.\d{3})*"
+)
+
+
+Explicación detallada del patrón
+RE\s+
+Busca el texto "RE" seguido de uno o más espacios (\s+).
+Esto podría indicar el inicio de una línea de factura o referencia.
+
+\d+
+Coincide con uno o más dígitos (números enteros).
+Probablemente representa un número de referencia o ID.
+
+\s+PMP\d+
+Después de espacios, busca el texto "PMP" seguido de uno o más dígitos.
+Esto podría ser un código de producto o servicio.
+
+\s+\d{1,3}(?:\.\d{3})*
+Coincide con un número que puede tener formato de miles con puntos (como 1.234.567).
+
+\d{1,3}: entre 1 y 3 dígitos.
+(?:\.\d{3})*: cero o más grupos de punto seguido de 3 dígitos.
+Este formato es común en países como Colombia para representar valores monetarios.
+
+\s+\d+
+Otro número entero, posiblemente una cantidad o unidades.
+Repetición del patrón de número con formato de miles:
+
+El patrón \s+\d{1,3}(?:\.\d{3})* se repite tres veces más, lo que sugiere que se están capturando varios valores monetarios o cantidades, como:
+Precio unitario
+Subtotal
+IVA
+Total
